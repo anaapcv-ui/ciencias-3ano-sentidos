@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎮 Jogo Verdadeiro ou Falso - Detetives dos Sentidos</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Comic Sans MS','Trebuchet MS',sans-serif; }
+body { background:linear-gradient(135deg,#3a0ca3,#4361ee 55%,#4cc9f0); min-height:100vh; padding:16px; color:#222; }
+.container { max-width:760px; margin:0 auto; }
+.hero { background:#fff8e7; border-radius:22px; padding:24px; text-align:center; box-shadow:0 12px 34px rgba(0,0,0,.26); margin-bottom:18px; border:6px dashed #ffb703; }
+.hero .lupa { font-size:3em; animation:pula 3s infinite; display:inline-block; }
+@keyframes pula { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+.hero h1 { color:#3a0ca3; font-size:1.8em; margin:4px 0 8px; }
+.hero .sub { color:#555; font-size:1em; line-height:1.5; }
+.painel { background:rgba(255,255,255,.95); border-radius:16px; padding:14px 16px; margin-bottom:16px; box-shadow:0 6px 18px rgba(0,0,0,.15); }
+.placar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-weight:bold; color:#3a0ca3; }
+.estrelas { font-size:1.15em; letter-spacing:2px; }
+.barra-fora { background:#e8e8f5; border-radius:20px; height:20px; overflow:hidden; margin-top:8px; }
+.barra-dentro { background:linear-gradient(90deg,#06d6a0,#4361ee); height:100%; width:0%; transition:width .4s; }
+.melhor { font-size:.85em; color:#666; margin-top:6px; }
+.carta { background:#fff; border-radius:20px; padding:26px 22px; box-shadow:0 10px 26px rgba(0,0,0,.18); text-align:center; min-height:170px; display:flex; flex-direction:column; justify-content:center; }
+.carta .num { color:#888; font-weight:bold; margin-bottom:8px; }
+.carta .frase { font-size:1.3em; color:#333; line-height:1.5; margin-bottom:8px; }
+.botoes { display:flex; gap:14px; margin:16px 0; }
+.botoes button { flex:1; border:none; border-radius:16px; padding:18px; font-size:1.2em; font-weight:bold; cursor:pointer; color:#fff; box-shadow:0 6px 16px rgba(0,0,0,.2); transition:.15s; }
+.btn-v { background:linear-gradient(135deg,#06d6a0,#118a5f); } .btn-f { background:linear-gradient(135deg,#ef476f,#c9184a); }
+.botoes button:hover { transform:translateY(-3px); filter:brightness(1.08); }
+.botoes button:disabled { opacity:.55; cursor:default; transform:none; }
+.fb { border-radius:14px; padding:16px; margin-top:6px; font-size:1.02em; line-height:1.5; display:none; }
+.fb.ok { background:#c8f7dc; color:#0a5c3b; display:block; } .fb.no { background:#ffd6da; color:#a10e2b; display:block; }
+.prox { margin-top:14px; background:linear-gradient(135deg,#4361ee,#3a0ca3); color:#fff; border:none; padding:14px 24px; border-radius:18px; font-size:1.1em; font-weight:bold; cursor:pointer; display:none; }
+.final { background:#fff8e7; border-radius:22px; padding:30px; text-align:center; box-shadow:0 12px 30px rgba(0,0,0,.2); }
+.final .trofeu { font-size:5em; animation:pula 2s infinite; }
+.final h2 { color:#3a0ca3; font-size:1.8em; margin:8px 0; }
+.final .nota { font-size:1.4em; font-weight:bold; color:#4361ee; margin:8px 0; }
+.final .msg { color:#555; font-size:1.1em; line-height:1.5; margin-bottom:16px; }
+.final button { background:linear-gradient(135deg,#06d6a0,#118a5f); color:#fff; border:none; padding:16px 28px; border-radius:20px; font-size:1.15em; font-weight:bold; cursor:pointer; box-shadow:0 6px 16px rgba(0,0,0,.2); }
+.nav { text-align:center; margin:18px 0; display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+.nav a { color:#fff; background:rgba(0,0,0,.25); padding:10px 18px; border-radius:20px; text-decoration:none; font-weight:bold; }
+.rodape { text-align:center; color:#fff; padding:12px; text-shadow:1px 1px 2px rgba(0,0,0,.3); }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="hero">
+    <div class="lupa">🔍</div>
+    <h1>Verdadeiro ou Falso?</h1>
+    <div class="sub">Detetives dos Sentidos • 12 pistas por rodada<br>Diga se cada frase é VERDADEIRA ou FALSA e descubra a explicação!</div>
+  </div>
+
+  <div class="painel">
+    <div class="placar">
+      <span>🕵️ Pista <span id="atual">1</span> de 12</span>
+      <span>✅ Acertos: <span id="acertos">0</span></span>
+      <span class="estrelas" id="estrelas">☆☆☆☆☆</span>
+    </div>
+    <div class="barra-fora"><div class="barra-dentro" id="barra"></div></div>
+    <div class="melhor" id="melhor"></div>
+  </div>
+
+  <div id="jogo">
+    <div class="carta">
+      <div class="num" id="num">Pista 1</div>
+      <div class="frase" id="frase">...</div>
+    </div>
+    <div class="botoes">
+      <button class="btn-v" id="bv" onclick="responder(true)">✅ Verdadeiro</button>
+      <button class="btn-f" id="bf" onclick="responder(false)">❌ Falso</button>
+    </div>
+    <div class="fb" id="fb"></div>
+    <button class="prox" id="prox" onclick="proxima()">Próxima pista →</button>
+  </div>
+
+  <div id="fim" style="display:none">
+    <div class="final">
+      <div class="trofeu" id="trofeu">🏆</div>
+      <h2>Rodada Completa!</h2>
+      <div class="nota" id="nota"></div>
+      <div class="estrelas" id="estrelasFim" style="font-size:1.8em"></div>
+      <div class="msg" id="msg"></div>
+      <button onclick="novaRodada()">🔄 Jogar de novo</button>
+    </div>
+  </div>
+
+  <div class="nav">
+    <a href="resumo_sentidos.html">📚 Resumo</a>
+    <a href="simulado_sentidos.html">📝 Simulado</a>
+    <a href="index.html">🏠 Início</a>
+  </div>
+  <div class="rodape">🌟 Cada acerto é uma pista resolvida! Bora fechar o caso!</div>
+</div>
+
+<script>
+var CHAVE='det_sentidos_jogovf_melhor';
+var banco=[
+ {f:'Nós, seres humanos, temos 5 sentidos: visão, audição, gustação, olfato e tato.',v:true,e:'Verdadeiro! São exatamente esses 5 sentidos.'},
+ {f:'O órgão do tato é a língua.',v:false,e:'Falso! O órgão do tato é a PELE. A língua é da gustação.'},
+ {f:'A língua tem estruturas chamadas papilas gustatórias, que sentem o gosto.',v:true,e:'Verdadeiro! As papilas gustatórias ficam na língua.'},
+ {f:'Os 5 gostos são: doce, azedo, salgado, amargo e umami.',v:true,e:'Verdadeiro! Esses são os 5 gostos.'},
+ {f:'O gosto do limão é doce.',v:false,e:'Falso! O limão é AZEDO. Doce seria a banana madura.'},
+ {f:'Umami quer dizer "saboroso" e aparece no queijo parmesão e nos cogumelos.',v:true,e:'Verdadeiro! Umami vem do japonês e significa saboroso.'},
+ {f:'O olfato é o sentido dos cheiros, e o órgão é o nariz.',v:true,e:'Verdadeiro! Olfato = cheiros = nariz.'},
+ {f:'O olfato pode nos avisar de perigos, como gás vazando ou comida estragada.',v:true,e:'Verdadeiro! O cheiro nos protege de vários perigos.'},
+ {f:'O sabor é feito só pela língua, sem ajuda do nariz.',v:false,e:'Falso! O sabor é gosto (língua) + cheiro (nariz) juntos.'},
+ {f:'Quando estamos resfriados, com o nariz entupido, a comida parece sem sabor.',v:true,e:'Verdadeiro! Sem o cheiro, o sabor fica incompleto.'},
+ {f:'A pele sente toque, dor, frio e calor.',v:true,e:'Verdadeiro! Todas essas sensações são do tato, pela pele.'},
+ {f:'As mãos, o rosto e a sola dos pés são partes mais sensíveis do corpo.',v:true,e:'Verdadeiro! São as partes com mais sensibilidade.'},
+ {f:'A audição é o sentido dos sons, e o órgão são as orelhas.',v:true,e:'Verdadeiro! Audição = sons = orelhas.'},
+ {f:'O som é uma onda que viaja pelo ar.',v:true,e:'Verdadeiro! O som se transmite pelo ar.'},
+ {f:'No caminho do som, a membrana (tímpano) vibra quando o som chega.',v:true,e:'Verdadeiro! A membrana vibra e passa a vibração até o cérebro.'},
+ {f:'Podemos ouvir música no volume máximo o dia inteiro sem problema.',v:false,e:'Falso! Volume muito alto prejudica a audição. Use volume médio/baixo.'},
+ {f:'O cerume (cera da orelha) protege contra sujeira e microrganismos.',v:true,e:'Verdadeiro! Por isso não devemos tirar a cera com cotonete.'},
+ {f:'Para enxergar, precisamos de luz.',v:true,e:'Verdadeiro! Sem luz não conseguimos enxergar.'},
+ {f:'A íris é a parte colorida do olho.',v:true,e:'Verdadeiro! A íris é colorida e regula a pupila.'},
+ {f:'No escuro, a pupila fica menor.',v:false,e:'Falso! No escuro a pupila AUMENTA, para entrar mais luz.'},
+ {f:'A pupila é a bolinha preta no centro do olho, por onde a luz entra.',v:true,e:'Verdadeiro! Ela aumenta no escuro e diminui na claridade.'},
+ {f:'Coçar os olhos com as mãos sujas é um bom cuidado com a visão.',v:false,e:'Falso! NÃO devemos coçar os olhos com as mãos sujas.'},
+ {f:'O braile é uma escrita com pontos em relevo, lida com a ponta dos dedos.',v:true,e:'Verdadeiro! O braile ajuda pessoas com deficiência visual.'},
+ {f:'A Libras é a Língua Brasileira de Sinais, feita com gestos e expressões.',v:true,e:'Verdadeiro! A Libras ajuda pessoas com deficiência auditiva.'}
+];
+
+var rodada=[], idx=0, acertos=0;
+function embaralhar(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function novaRodada(){
+  rodada=embaralhar(banco.slice()).slice(0,12);
+  idx=0; acertos=0;
+  document.getElementById('fim').style.display='none';
+  document.getElementById('jogo').style.display='block';
+  mostrarMelhor(); render();
+}
+function render(){
+  document.getElementById('atual').textContent=idx+1;
+  document.getElementById('num').textContent='Pista '+(idx+1);
+  document.getElementById('frase').textContent=rodada[idx].f;
+  document.getElementById('acertos').textContent=acertos;
+  document.getElementById('bv').disabled=false;
+  document.getElementById('bf').disabled=false;
+  document.getElementById('fb').className='fb';
+  document.getElementById('fb').textContent='';
+  document.getElementById('prox').style.display='none';
+  document.getElementById('barra').style.width=Math.round(idx/12*100)+'%';
+  atualizarEstrelas('estrelas');
+}
+function responder(escolha){
+  var q=rodada[idx];
+  document.getElementById('bv').disabled=true;
+  document.getElementById('bf').disabled=true;
+  var fb=document.getElementById('fb');
+  if(escolha===q.v){ acertos++; fb.className='fb ok'; fb.textContent='✅ '+q.e; }
+  else { fb.className='fb no'; fb.textContent='❌ Quase! '+q.e; }
+  document.getElementById('acertos').textContent=acertos;
+  atualizarEstrelas('estrelas');
+  document.getElementById('prox').style.display='inline-block';
+  document.getElementById('prox').textContent = idx<11 ? 'Próxima pista →' : 'Ver resultado 🏆';
+}
+function proxima(){ idx++; if(idx>=12) fim(); else render(); }
+function atualizarEstrelas(id){
+  var cheias=Math.round(acertos/12*5), e='';
+  for(var i=0;i<5;i++) e+= i<cheias?'⭐':'☆';
+  document.getElementById(id).textContent=e;
+}
+function fim(){
+  document.getElementById('jogo').style.display='none';
+  var f=document.getElementById('fim'); f.style.display='block';
+  var pct=Math.round(acertos/12*100);
+  document.getElementById('nota').textContent='Você acertou '+acertos+' de 12 ('+pct+'%)';
+  atualizarEstrelas('estrelasFim');
+  document.getElementById('barra').style.width='100%';
+  var msg, tro;
+  if(acertos===12){ tro='🏆'; msg='PERFEITO! Você é um detetive dos sentidos nível MESTRE! 🎉'; }
+  else if(pct>=70){ tro='🥇'; msg='Muito bem! Você domina quase todas as pistas. Vá para o simulado!'; }
+  else if(pct>=50){ tro='🥈'; msg='Bom trabalho! Revise o resumo e jogue de novo para melhorar.'; }
+  else { tro='🕵️'; msg='Continue treinando, detetive! Releia a Leitura Guiada e tente outra rodada.'; }
+  document.getElementById('trofeu').textContent=tro;
+  document.getElementById('msg').textContent=msg;
+  // salvar melhor
+  var melhor=parseInt(localStorage.getItem(CHAVE)||'0');
+  if(acertos>melhor){ localStorage.setItem(CHAVE,acertos); }
+  mostrarMelhor();
+}
+function mostrarMelhor(){
+  var melhor=localStorage.getItem(CHAVE);
+  document.getElementById('melhor').textContent = melhor ? '🌟 Seu recorde: '+melhor+' acertos de 12' : '';
+}
+novaRodada();
+</script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📚 Resumo Final - Detetives dos Sentidos</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Comic Sans MS','Trebuchet MS',sans-serif; }
+body { background:linear-gradient(135deg,#3a0ca3,#4361ee 55%,#4cc9f0); min-height:100vh; padding:16px; color:#222; }
+.container { max-width:960px; margin:0 auto; }
+.hero { background:#fff8e7; border-radius:22px; padding:26px 22px; text-align:center; box-shadow:0 12px 34px rgba(0,0,0,.26); margin-bottom:20px; border:6px dashed #ffb703; }
+.hero .lupa { font-size:3.2em; animation:pula 3s infinite; display:inline-block; }
+@keyframes pula { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+.hero h1 { color:#3a0ca3; font-size:1.9em; margin:4px 0 8px; }
+.hero .sub { color:#555; font-size:1.02em; line-height:1.5; }
+.secao { background:#fff; border-radius:20px; padding:22px; margin-bottom:20px; box-shadow:0 8px 22px rgba(0,0,0,.16); }
+.secao h2 { color:#3a0ca3; font-size:1.4em; margin-bottom:14px; }
+/* trilha dos sentidos */
+.trilha { display:flex; align-items:stretch; gap:8px; flex-wrap:wrap; justify-content:center; }
+.etapa { flex:1; min-width:150px; border-radius:14px; padding:14px 10px; color:#fff; text-align:center; box-shadow:0 5px 12px rgba(0,0,0,.15); }
+.etapa .e { font-size:2.4em; } .etapa .n { font-weight:bold; margin-top:4px; } .etapa .o { font-size:.88em; opacity:.95; }
+.seta { align-self:center; font-size:1.6em; color:#4361ee; }
+.t-visao{background:linear-gradient(135deg,#118ab2,#073b4c)} .t-audicao{background:linear-gradient(135deg,#7209b7,#560bad)}
+.t-gustacao{background:linear-gradient(135deg,#ef476f,#c9184a)} .t-olfato{background:linear-gradient(135deg,#06d6a0,#118a5f)}
+.t-tato{background:linear-gradient(135deg,#fb8500,#e85d04)}
+/* grade de palavras */
+.grade { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; }
+.palavra { background:linear-gradient(135deg,#f0f4ff,#e0e8ff); border-left:5px solid #4361ee; border-radius:12px; padding:12px 14px; }
+.palavra .p { font-weight:bold; color:#3a0ca3; font-size:1.05em; }
+.palavra .d { color:#444; font-size:.95em; line-height:1.4; margin-top:3px; }
+/* post-its */
+.postits { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
+.postit { background:#fff8a6; padding:16px; border-radius:6px; box-shadow:0 5px 14px rgba(0,0,0,.18); transform:rotate(-1.5deg); line-height:1.45; color:#5a4b00; font-size:.98em; }
+.postit:nth-child(even){ transform:rotate(1.5deg); background:#c8f7dc; color:#0a5c3b; }
+.postit b { display:block; margin-bottom:4px; }
+.postit::before { content:"📌"; display:block; font-size:1.3em; margin-bottom:4px; }
+/* mini quiz relampago */
+.relampago .card-q { background:#f7f7ff; border-radius:12px; padding:14px 16px; margin-bottom:10px; cursor:pointer; border:2px solid #dde; transition:.2s; }
+.relampago .card-q:hover { background:#eef; }
+.relampago .q { font-weight:bold; color:#3a0ca3; }
+.relampago .r { display:none; margin-top:8px; color:#0a6b4b; background:#eafff6; border-radius:8px; padding:8px 10px; }
+.relampago .card-q.aberto .r { display:block; animation:abre .3s; }
+@keyframes abre { from{opacity:0} to{opacity:1} }
+.relampago .dica { font-size:.85em; color:#888; margin-top:4px; }
+.btn-jogo { display:block; width:100%; background:linear-gradient(135deg,#06d6a0,#118a5f); color:#fff; border:none; padding:18px; border-radius:18px; font-size:1.25em; font-weight:bold; cursor:pointer; box-shadow:0 8px 20px rgba(0,0,0,.2); text-decoration:none; text-align:center; }
+.btn-jogo:hover { filter:brightness(1.08); transform:translateY(-2px); }
+.nav { text-align:center; margin-bottom:22px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+.nav a { color:#fff; background:rgba(0,0,0,.25); padding:10px 18px; border-radius:20px; text-decoration:none; font-weight:bold; }
+.rodape { text-align:center; color:#fff; padding:14px; text-shadow:1px 1px 2px rgba(0,0,0,.3); }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="hero">
+    <div class="lupa">🔍</div>
+    <h1>Resumo Final</h1>
+    <div class="sub">Detetives dos Sentidos • Ciências 3º ano<br>Tudo o que vai cair, num lugar só, para revisar rapidinho antes da prova! 🕵️</div>
+  </div>
+
+  <div class="secao">
+    <h2>🗺️ Os 5 Sentidos e seus Órgãos</h2>
+    <div class="trilha">
+      <div class="etapa t-visao"><div class="e">👀</div><div class="n">Visão</div><div class="o">olhos • precisa de luz</div></div>
+      <div class="etapa t-audicao"><div class="e">👂</div><div class="n">Audição</div><div class="o">orelhas • sons</div></div>
+      <div class="etapa t-gustacao"><div class="e">👅</div><div class="n">Gustação</div><div class="o">língua • gostos</div></div>
+      <div class="etapa t-olfato"><div class="e">👃</div><div class="n">Olfato</div><div class="o">nariz • cheiros</div></div>
+      <div class="etapa t-tato"><div class="e">✋</div><div class="n">Tato</div><div class="o">pele • toque</div></div>
+    </div>
+  </div>
+
+  <div class="secao">
+    <h2>🔑 Palavras Importantes (com significado fácil)</h2>
+    <div class="grade">
+      <div class="palavra"><div class="p">Órgãos dos sentidos</div><div class="d">Estruturas do corpo que recebem informações do ambiente: olhos, orelhas, língua, nariz e pele.</div></div>
+      <div class="palavra"><div class="p">Papilas gustatórias</div><div class="d">Estruturas pequeninas na língua que sentem o gosto dos alimentos.</div></div>
+      <div class="palavra"><div class="p">5 gostos</div><div class="d">Doce, azedo, salgado, amargo e umami.</div></div>
+      <div class="palavra"><div class="p">Umami</div><div class="d">Gosto "saboroso" (do japonês). Ex.: queijo parmesão, shoyu e cogumelos.</div></div>
+      <div class="palavra"><div class="p">Sabor</div><div class="d">Gosto (gustação) + cheiro (olfato) juntos.</div></div>
+      <div class="palavra"><div class="p">Caminho do som</div><div class="d">Pavilhão auricular → meato acústico → membrana (tímpano) que vibra → cérebro.</div></div>
+      <div class="palavra"><div class="p">Cerume</div><div class="d">A cera da orelha, que protege contra sujeira e microrganismos.</div></div>
+      <div class="palavra"><div class="p">Íris</div><div class="d">A parte colorida do olho. Ela regula o tamanho da pupila.</div></div>
+      <div class="palavra"><div class="p">Pupila</div><div class="d">A bolinha preta no centro do olho, por onde a luz entra. No escuro aumenta; na claridade diminui.</div></div>
+      <div class="palavra"><div class="p">Retina</div><div class="d">Fica no fundo do olho; é onde a imagem se forma.</div></div>
+      <div class="palavra"><div class="p">Nervo óptico</div><div class="d">Leva a imagem do olho até o cérebro.</div></div>
+      <div class="palavra"><div class="p">Braile</div><div class="d">Escrita com pontos em relevo, lida com a ponta dos dedos (deficiência visual).</div></div>
+      <div class="palavra"><div class="p">Libras</div><div class="d">Língua Brasileira de Sinais: gestos das mãos + expressões (deficiência auditiva).</div></div>
+    </div>
+  </div>
+
+  <div class="secao">
+    <h2>📌 Dicas de Prova (cole na memória!)</h2>
+    <div class="postits">
+      <div class="postit"><b>Par certo!</b>Visão-olhos, Audição-orelhas, Gustação-língua, Olfato-nariz, Tato-pele.</div>
+      <div class="postit"><b>5 gostos</b>Doce, Azedo, Salgado, Amargo e Umami. (Dica: "D-A-S-A-U")</div>
+      <div class="postit"><b>Íris x Pupila</b>Íris = colorida. Pupila = bolinha preta. No ESCURO a pupila AUMENTA.</div>
+      <div class="postit"><b>Sabor</b>Sabor = gosto + cheiro. Resfriado com nariz entupido? Comida sem sabor!</div>
+      <div class="postit"><b>Ouvido</b>Volume baixo, fone só 1h/dia, cera (cerume) protege, nada de cotonete dentro.</div>
+      <div class="postit"><b>Olhos</b>Piscar limpa (lágrima), não coçar com mão suja, menos telas.</div>
+    </div>
+  </div>
+
+  <div class="secao relampago">
+    <h2>⚡ Quiz Relâmpago (toque para ver a resposta)</h2>
+    <div class="card-q" onclick="this.classList.toggle('aberto')"><div class="q">1) Quais são os 5 sentidos?</div><div class="r">Visão, audição, gustação (paladar), olfato e tato.</div></div>
+    <div class="card-q" onclick="this.classList.toggle('aberto')"><div class="q">2) Qual órgão sente o gosto?</div><div class="r">A língua, com as papilas gustatórias.</div></div>
+    <div class="card-q" onclick="this.classList.toggle('aberto')"><div class="q">3) Quais são os 5 gostos?</div><div class="r">Doce, azedo, salgado, amargo e umami.</div></div>
+    <div class="card-q" onclick="this.classList.toggle('aberto')"><div class="q">4) O sabor é feito por quais sentidos?</div><div class="r">Gustação (gosto) + olfato (cheiro), trabalhando juntos.</div></div>
+    <div class="card-q" onclick="this.classList.toggle('aberto')"><div class="q">5) Qual é o caminho do som?</div><div class="r">Pavilhão auricular → meato acústico → membrana (tímpano) que vibra → cérebro.</div></div>
+    <div class="card-q" onclick="this.classList.toggle('aberto')"><div class="q">6) Qual é a parte colorida do olho?</div><div class="r">A íris — e ela regula a pupila.</div></div>
+    <div class="card-q" onclick="this.classList.toggle('aberto')"><div class="q">7) No escuro, a pupila fica maior ou menor?</div><div class="r">Maior, para entrar mais luz.</div></div>
+    <div class="card-q" onclick="this.classList.toggle('aberto')"><div class="q">8) O que é o cerume e para que serve?</div><div class="r">É a cera da orelha; protege contra sujeira e microrganismos.</div></div>
+    <div class="card-q" onclick="this.classList.toggle('aberto')"><div class="q">9) Como cuidar bem da audição?</div><div class="r">Volume médio/baixo, fones até 1h por dia e nada de cotonete dentro do ouvido.</div></div>
+    <div class="card-q" onclick="this.classList.toggle('aberto')"><div class="q">10) O que é a Libras?</div><div class="r">A Língua Brasileira de Sinais, feita com gestos das mãos e expressões do rosto.</div></div>
+  </div>
+
+  <div class="secao" style="text-align:center">
+    <h2>🎮 Bora treinar jogando?</h2>
+    <p style="color:#555;margin-bottom:14px;">Agora que você revisou tudo, teste as pistas no jogo Verdadeiro ou Falso!</p>
+    <a href="jogo_vf_sentidos.html" class="btn-jogo">🕵️ Quero jogar Verdadeiro ou Falso!</a>
+  </div>
+
+  <div class="nav">
+    <a href="leitura_guiada_sentidos.html">📖 Leitura Guiada</a>
+    <a href="simulado_sentidos.html">📝 Simulado</a>
+    <a href="index.html">🏠 Início</a>
+  </div>
+  <div class="rodape">🌟 Detetive esperto revisa antes da prova! Você está quase lá! 💪</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✅ Gabarito Comentado - Detetives dos Sentidos</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Comic Sans MS','Trebuchet MS',sans-serif; }
+body { background:linear-gradient(135deg,#3a0ca3,#4361ee 55%,#4cc9f0); min-height:100vh; padding:16px; color:#222; }
+.container { max-width:860px; margin:0 auto; }
+.hero { background:#fff8e7; border-radius:22px; padding:24px; text-align:center; box-shadow:0 12px 34px rgba(0,0,0,.26); margin-bottom:18px; border:6px dashed #ffb703; }
+.hero .lupa { font-size:3em; display:inline-block; }
+.hero h1 { color:#3a0ca3; font-size:1.8em; margin:4px 0 8px; }
+.hero .sub { color:#555; font-size:1em; line-height:1.5; }
+.tabela { background:#fff; border-radius:18px; padding:18px; margin-bottom:20px; box-shadow:0 8px 22px rgba(0,0,0,.16); }
+.tabela h2 { color:#3a0ca3; font-size:1.3em; margin-bottom:12px; text-align:center; }
+.respostas { display:grid; grid-template-columns:repeat(auto-fit,minmax(70px,1fr)); gap:8px; }
+.rq { background:linear-gradient(135deg,#06d6a0,#118a5f); color:#fff; border-radius:10px; padding:8px 4px; text-align:center; font-weight:bold; font-size:.9em; }
+.rq span { display:block; font-size:1.3em; }
+.q { background:#fff; border-radius:18px; padding:20px 22px; margin-bottom:16px; box-shadow:0 8px 22px rgba(0,0,0,.14); border-left:8px solid #06d6a0; }
+.q .qn { font-weight:bold; color:#3a0ca3; font-size:1.1em; margin-bottom:8px; }
+.q .enun { color:#333; line-height:1.5; margin-bottom:12px; }
+.q .certa { background:#c8f7dc; border-radius:10px; padding:10px 14px; color:#0a5c3b; font-weight:bold; margin-bottom:8px; }
+.q .certa::before { content:"✅ "; }
+.q .porque { background:#f4f4ff; border-radius:10px; padding:10px 14px; color:#444; line-height:1.5; font-size:.97em; margin-bottom:10px; }
+.q .porque::before { content:"💬 "; }
+.postit { background:#fff8a6; padding:12px 14px; border-radius:6px; box-shadow:0 4px 12px rgba(0,0,0,.15); transform:rotate(-1deg); color:#5a4b00; font-size:.95em; line-height:1.4; }
+.postit::before { content:"📌 Dica: "; font-weight:bold; }
+.nav { text-align:center; margin:18px 0; display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+.nav a { color:#fff; background:rgba(0,0,0,.25); padding:10px 18px; border-radius:20px; text-decoration:none; font-weight:bold; }
+.rodape { text-align:center; color:#fff; padding:12px; text-shadow:1px 1px 2px rgba(0,0,0,.3); }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="hero">
+    <div class="lupa">✅🔍</div>
+    <h1>Gabarito Comentado</h1>
+    <div class="sub">Detetives dos Sentidos • Simulado de Ciências 3º ano<br>Aqui você confere cada resposta e entende o porquê. 🕵️</div>
+  </div>
+
+  <div class="tabela">
+    <h2>📋 Respostas Rápidas</h2>
+    <div class="respostas" id="respostasRapidas"></div>
+  </div>
+
+  <div id="lista"></div>
+
+  <div class="nav">
+    <a href="simulado_sentidos.html">📝 Voltar ao Simulado</a>
+    <a href="resumo_sentidos.html">📚 Resumo</a>
+    <a href="index.html">🏠 Início</a>
+  </div>
+  <div class="rodape">🌟 Errar faz parte de investigar! O importante é entender e aprender. 💪</div>
+</div>
+
+<script>
+var gab=[
+ {q:'Quantos sentidos o ser humano tem?',c:2,ce:'c) 5 sentidos',pq:'Nós temos 5 sentidos: visão, audição, gustação, olfato e tato. As outras opções (3, 4 ou 7) estão erradas.',d:'Conte nos dedos: ver, ouvir, saborear, cheirar, tocar = 5!'},
+ {q:'Qual é o órgão da visão?',c:1,ce:'b) Os olhos',pq:'A visão acontece nos olhos. Nariz é olfato, orelhas é audição e língua é gustação.',d:'Visão rima com "olho aberto"! 👀'},
+ {q:'Qual é o órgão do olfato?',c:0,ce:'a) O nariz',pq:'O olfato (cheiros) acontece no nariz. A pele é do tato, os olhos da visão e a língua da gustação.',d:'Olfato = cheiro = nariz. 👃'},
+ {q:'Qual é o órgão da gustação (paladar)?',c:1,ce:'b) A língua',pq:'A gustação (gosto) é sentida pela língua, com as papilas gustatórias. Pele é tato, orelha é audição.',d:'Gustação = gosto = língua. 👅'},
+ {q:'Qual é o órgão do tato?',c:0,ce:'a) A pele',pq:'O tato é sentido pela pele, que cobre todo o corpo. Língua é gustação, olhos são visão e orelhas são audição.',d:'A pele sente frio, calor, toque e dor. ✋'},
+ {q:'Qual é o órgão da audição?',c:2,ce:'c) As orelhas',pq:'A audição (sons) acontece nas orelhas. Nariz é olfato, pele é tato e olhos são visão.',d:'Audição = ouvir = orelhas. 👂'},
+ {q:'As estruturas da língua que sentem o gosto são as:',c:1,ce:'b) papilas gustatórias',pq:'As papilas gustatórias ficam na língua. Pupila e íris são partes do olho; retina também é do olho.',d:'Cuidado: papila (língua) é diferente de pupila (olho)!'},
+ {q:'Quais são os cinco gostos?',c:1,ce:'b) doce, azedo, salgado, amargo e umami',pq:'Esses são os 5 gostos. As outras opções misturam palavras que não são gostos, como "frio", "quente", "cheiroso", "alto", "macio" e "colorido".',d:'Frio e quente são do tato, não gostos!'},
+ {q:'O gosto do limão é:',c:2,ce:'c) azedo',pq:'O limão é azedo. Doce seria a banana, salgado seria o feijão e umami seria o parmesão.',d:'Fez careta? Então é azedo! 😝'},
+ {q:'O gosto do café sem açúcar é:',c:0,ce:'a) amargo',pq:'Café sem açúcar é amargo. Se colocamos açúcar, fica doce. Ele não é salgado nem azedo.',d:'Sem açúcar = amargo.'},
+ {q:'O gosto umami aparece principalmente em:',c:1,ce:'b) queijo parmesão, shoyu e cogumelos',pq:'O umami (que significa "saboroso" em japonês) aparece nesses alimentos. Limão é azedo e sal é salgado.',d:'Umami = saboroso, o último gosto descoberto.'},
+ {q:'O sabor de um alimento é formado por:',c:2,ce:'c) o gosto (gustação) junto com o cheiro (olfato)',pq:'O sabor é gosto + cheiro juntos. Não é só o gosto, nem só o cheiro, nem o tato.',d:'Dois detetives juntos: língua + nariz = sabor!'},
+ {q:'Por que uma pessoa resfriada acha a comida sem sabor?',c:1,ce:'b) porque falta o olfato, que ajuda a formar o sabor',pq:'Com o nariz entupido, falta o cheiro, e o sabor precisa do cheiro. A língua e a comida continuam normais.',d:'Nariz entupido = sabor sumido.'},
+ {q:'O olfato é importante para a segurança porque nos avisa de:',c:2,ce:'c) gás vazando, fumaça e comida estragada',pq:'Pelo cheiro percebemos esses perigos. Cores são da visão, sons são da audição e temperatura é do tato.',d:'Cheiro de queimado = alerta de perigo!'},
+ {q:'Quais partes do corpo têm mais sensibilidade ao tato?',c:1,ce:'b) mãos, rosto e sola dos pés',pq:'Essas são as partes mais sensíveis. Cabelos, unhas e dentes quase não sentem toque.',d:'Faça cócegas na sola do pé e veja! 😄'},
+ {q:'O som é uma onda que viaja principalmente pelo:',c:0,ce:'a) ar',pq:'O som é uma onda transmitida pelo ar. Não viaja pelo fogo, e não precisa de vidro ou metal para chegar às orelhas.',d:'O som anda pelo ar até a sua orelha.'},
+ {q:'Qual é a ordem correta do caminho do som?',c:1,ce:'b) pavilhão auricular → meato acústico → membrana → cérebro',pq:'O som entra pela parte de fora (pavilhão), passa pelo canal (meato), vibra a membrana e chega ao cérebro. As outras ordens estão embaralhadas.',d:'De fora para dentro, até o cérebro.'},
+ {q:'A parte da orelha que vibra quando o som chega é a:',c:2,ce:'c) membrana (tímpano)',pq:'A membrana (tímpano) vibra com o som. Pupila e íris são do olho; papila é da língua.',d:'A membrana treme como um tambor. 🥁'},
+ {q:'Qual é o jeito CERTO de usar fones de ouvido?',c:1,ce:'b) no volume médio ou baixo e por no máximo 1 hora por dia',pq:'Volume alto o dia todo prejudica a audição. O certo é volume médio/baixo e pouco tempo.',d:'Volume no meio já dá para curtir a música.'},
+ {q:'O cerume (cera da orelha) serve para:',c:1,ce:'b) proteger a orelha da sujeira e de microrganismos',pq:'O cerume é uma proteção natural. Ele não aumenta o som nem deixa a pessoa surda, e não é do nariz.',d:'Por isso não se usa cotonete dentro do ouvido!'},
+ {q:'Para enxergar, precisamos de:',c:2,ce:'c) luz',pq:'Sem luz não conseguimos enxergar. Som, cheiro e calor não servem para a visão.',d:'No escuro total, ninguém enxerga.'},
+ {q:'A parte colorida do olho é a:',c:1,ce:'b) íris',pq:'A íris é a parte colorida e regula a pupila. A pupila é a bolinha preta; retina e córnea são outras partes.',d:'Íris = cor dos olhos (castanho, azul, verde...).'},
+ {q:'Num ambiente muito escuro, a pupila:',c:0,ce:'a) aumenta, para entrar mais luz',pq:'No escuro a pupila aumenta para aproveitar a pouca luz. Na claridade ela diminui. Ela nunca fica igual sempre nem desaparece.',d:'Escuro = pupila grande. Claro = pupila pequena.'},
+ {q:'Qual destes é um bom cuidado com a visão?',c:2,ce:'c) lembrar de piscar e lavar o rosto',pq:'Piscar limpa e lubrifica os olhos, e lavar o rosto ajuda. Coçar com mãos sujas, excesso de telas e olhar para o sol fazem MAL.',d:'Piscar é a "limpeza automática" dos olhos.'},
+ {q:'O braile e a Libras ajudam, respectivamente, pessoas com deficiência:',c:0,ce:'a) visual e auditiva',pq:'O braile (pontos em relevo) é para deficiência visual; a Libras (sinais com as mãos) é para deficiência auditiva.',d:'Braile = dedos que leem. Libras = mãos que falam.'}
+];
+var letras=['a','b','c','d'];
+var rr=document.getElementById('respostasRapidas');
+gab.forEach(function(g,i){
+  var d=document.createElement('div'); d.className='rq';
+  d.innerHTML=(i+1)+'<span>'+letras[g.c].toUpperCase()+'</span>';
+  rr.appendChild(d);
+});
+var lista=document.getElementById('lista');
+gab.forEach(function(g,i){
+  var d=document.createElement('div'); d.className='q';
+  d.innerHTML='<div class="qn">Questão '+(i+1)+'</div>'+
+    '<div class="enun">'+g.q+'</div>'+
+    '<div class="certa">Resposta certa: '+g.ce+'</div>'+
+    '<div class="porque">'+g.pq+'</div>'+
+    '<div class="postit">'+g.d+'</div>';
+  lista.appendChild(d);
+});
+</script>
+</body>
+</html>

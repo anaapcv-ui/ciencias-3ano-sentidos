@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📝 Simulado - Detetives dos Sentidos</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Comic Sans MS','Trebuchet MS',sans-serif; }
+body { background:linear-gradient(135deg,#3a0ca3,#4361ee 55%,#4cc9f0); min-height:100vh; padding:16px; color:#222; }
+.container { max-width:760px; margin:0 auto; }
+.hero { background:#fff8e7; border-radius:22px; padding:22px; text-align:center; box-shadow:0 12px 34px rgba(0,0,0,.26); margin-bottom:16px; border:6px dashed #ffb703; }
+.hero .lupa { font-size:2.8em; animation:pula 3s infinite; display:inline-block; }
+@keyframes pula { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-9px)} }
+.hero h1 { color:#3a0ca3; font-size:1.7em; margin:4px 0 6px; }
+.hero .sub { color:#555; font-size:.98em; line-height:1.5; }
+.painel { background:rgba(255,255,255,.95); border-radius:16px; padding:14px 16px; margin-bottom:16px; box-shadow:0 6px 18px rgba(0,0,0,.15); }
+.painel .top { display:flex; justify-content:space-between; font-weight:bold; color:#3a0ca3; margin-bottom:8px; flex-wrap:wrap; gap:6px; }
+.barra-fora { background:#e8e8f5; border-radius:20px; height:20px; overflow:hidden; }
+.barra-dentro { background:linear-gradient(90deg,#06d6a0,#4361ee); height:100%; width:0%; transition:width .4s; }
+.salvar { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+.salvar button { border:none; border-radius:16px; padding:6px 12px; font-weight:bold; cursor:pointer; font-size:.82em; color:#fff; }
+.b-zerar{background:#ef476f}
+.status { font-size:.8em; color:#666; margin-top:6px; }
+.carta { background:#fff; border-radius:20px; padding:24px 22px; box-shadow:0 10px 26px rgba(0,0,0,.18); }
+.qnum { color:#888; font-weight:bold; margin-bottom:6px; }
+.qtexto { font-size:1.2em; color:#333; line-height:1.5; margin-bottom:16px; }
+.opt { display:block; width:100%; text-align:left; background:#f7f7ff; border:2px solid #dde; border-radius:12px; padding:13px 16px; margin-bottom:10px; cursor:pointer; font-size:1.02em; transition:.15s; }
+.opt:hover { background:#eef; }
+.opt.sel { background:#dfe6ff; border-color:#4361ee; font-weight:bold; }
+.controles { display:flex; justify-content:space-between; gap:12px; margin-top:8px; }
+.controles button { border:none; border-radius:16px; padding:14px 20px; font-size:1.05em; font-weight:bold; cursor:pointer; color:#fff; }
+.btn-ant { background:#8d99ae; } .btn-prox { background:linear-gradient(135deg,#4361ee,#3a0ca3); }
+.btn-fim { background:linear-gradient(135deg,#06d6a0,#118a5f); }
+.controles button:disabled { opacity:.5; cursor:default; }
+.final { background:#fff8e7; border-radius:22px; padding:30px; text-align:center; box-shadow:0 12px 30px rgba(0,0,0,.2); }
+.final .trofeu { font-size:5em; animation:pula 2s infinite; }
+.final h2 { color:#3a0ca3; font-size:1.8em; margin:8px 0; }
+.final .nota { font-size:1.6em; font-weight:bold; color:#4361ee; margin:8px 0; }
+.final .estrelas { font-size:1.9em; letter-spacing:3px; margin:6px 0; }
+.final .msg { color:#555; font-size:1.1em; line-height:1.5; margin:12px 0 18px; }
+.mapa-q { display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin:14px 0; }
+.mq { width:34px; height:34px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-weight:bold; font-size:.85em; color:#fff; }
+.mq.ok{background:#06d6a0} .mq.no{background:#ef476f}
+.final button.acao { background:linear-gradient(135deg,#fb8500,#e85d04); color:#fff; border:none; padding:14px 22px; border-radius:18px; font-size:1.05em; font-weight:bold; cursor:pointer; margin:6px; text-decoration:none; display:inline-block; }
+.final button.refazer { background:linear-gradient(135deg,#4361ee,#3a0ca3); }
+.nav { text-align:center; margin:18px 0; display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+.nav a { color:#fff; background:rgba(0,0,0,.25); padding:10px 18px; border-radius:20px; text-decoration:none; font-weight:bold; }
+.rodape { text-align:center; color:#fff; padding:12px; text-shadow:1px 1px 2px rgba(0,0,0,.3); }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="hero">
+    <div class="lupa">🔍</div>
+    <h1>Simulado do Detetive</h1>
+    <div class="sub">Detetives dos Sentidos • 25 questões no estilo da prova<br>Escolha uma resposta em cada pista. Você pode voltar e trocar antes de terminar! 🕵️</div>
+  </div>
+
+  <div class="painel">
+    <div class="top">
+      <span>Questão <span id="atual">1</span> de 25</span>
+      <span>Respondidas: <span id="feitas">0</span>/25</span>
+    </div>
+    <div class="barra-fora"><div class="barra-dentro" id="barra"></div></div>
+    <div class="salvar">
+      <button class="b-zerar" onclick="zerar()">🗑️ Zerar tudo</button>
+    </div>
+    <div class="status" id="status">Suas respostas são salvas sozinhas neste computador. 💾</div>
+  </div>
+
+  <div id="jogo">
+    <div class="carta">
+      <div class="qnum" id="qnum">Questão 1</div>
+      <div class="qtexto" id="qtexto">...</div>
+      <div id="opcoes"></div>
+      <div class="controles">
+        <button class="btn-ant" id="ant" onclick="ir(-1)">← Voltar</button>
+        <button class="btn-prox" id="prox" onclick="ir(1)">Próxima →</button>
+        <button class="btn-fim" id="fim" onclick="finalizar()" style="display:none">Terminar 🏁</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="resultado" style="display:none">
+    <div class="final">
+      <div class="trofeu" id="trofeu">🏆</div>
+      <h2>Simulado Concluído!</h2>
+      <div class="nota" id="nota"></div>
+      <div class="estrelas" id="estrelas"></div>
+      <div class="msg" id="msg"></div>
+      <div class="mapa-q" id="mapaq"></div>
+      <a href="gabarito_sentidos.html" class="acao">✅ Ver Gabarito Comentado</a>
+      <button class="acao refazer" onclick="refazer()">🔄 Refazer simulado</button>
+    </div>
+  </div>
+
+  <div class="nav">
+    <a href="jogo_vf_sentidos.html">🎮 Jogo V ou F</a>
+    <a href="gabarito_sentidos.html">✅ Gabarito</a>
+    <a href="index.html">🏠 Início</a>
+  </div>
+  <div class="rodape">🌟 Capriche, detetive! Depois confira tudo no gabarito comentado. 💪</div>
+</div>
+
+<script>
+var CHAVE='det_sentidos_simulado_v1';
+var questoes=[
+ {q:'Quantos sentidos o ser humano tem?',o:['3 sentidos','4 sentidos','5 sentidos','7 sentidos'],c:2},
+ {q:'Qual é o órgão da visão?',o:['O nariz','Os olhos','As orelhas','A língua'],c:1},
+ {q:'Qual é o órgão do olfato?',o:['O nariz','A pele','Os olhos','A língua'],c:0},
+ {q:'Qual é o órgão da gustação (paladar)?',o:['A pele','A língua','A orelha','O nariz'],c:1},
+ {q:'Qual é o órgão do tato?',o:['A pele','A língua','Os olhos','As orelhas'],c:0},
+ {q:'Qual é o órgão da audição?',o:['O nariz','A pele','As orelhas','Os olhos'],c:2},
+ {q:'As estruturas da língua que sentem o gosto são as:',o:['pupilas','papilas gustatórias','retinas','íris'],c:1},
+ {q:'Quais são os cinco gostos?',o:['doce, salgado, frio, quente e azedo','doce, azedo, salgado, amargo e umami','doce, cheiroso, macio, alto e azedo','doce, colorido, amargo, salgado e claro'],c:1},
+ {q:'O gosto do limão é:',o:['doce','salgado','azedo','umami'],c:2},
+ {q:'O gosto do café sem açúcar é:',o:['amargo','doce','salgado','azedo'],c:0},
+ {q:'O gosto umami aparece principalmente em:',o:['limão e laranja','queijo parmesão, shoyu e cogumelos','água e sal','banana e maçã'],c:1},
+ {q:'O sabor de um alimento é formado por:',o:['só o gosto','só o cheiro','o gosto (gustação) junto com o cheiro (olfato)','só o tato'],c:2},
+ {q:'Por que uma pessoa resfriada, com o nariz entupido, acha a comida sem sabor?',o:['porque a língua fica doente','porque falta o olfato, que ajuda a formar o sabor','porque a comida muda de gosto','porque ela perde a audição'],c:1},
+ {q:'O olfato é importante para a nossa segurança porque nos avisa de:',o:['cores diferentes','sons muito altos','gás vazando, fumaça e comida estragada','a temperatura da água'],c:2},
+ {q:'Quais partes do corpo têm mais sensibilidade ao tato?',o:['cabelos e unhas','mãos, rosto e sola dos pés','cotovelos e joelhos','dentes'],c:1},
+ {q:'O som é uma onda que viaja principalmente pelo:',o:['ar','fogo','vidro','metal'],c:0},
+ {q:'Qual é a ordem correta do caminho do som?',o:['cérebro → nariz → orelha','pavilhão auricular → meato acústico → membrana → cérebro','olho → boca → orelha','pele → língua → cérebro'],c:1},
+ {q:'A parte da orelha que vibra quando o som chega é a:',o:['pupila','íris','membrana (tímpano)','papila'],c:2},
+ {q:'Qual é o jeito CERTO de usar fones de ouvido?',o:['no volume máximo o dia todo','no volume médio ou baixo e por no máximo 1 hora por dia','somente dormindo','sempre no volume mais alto'],c:1},
+ {q:'O cerume (cera da orelha) serve para:',o:['aumentar o som','proteger a orelha da sujeira e de microrganismos','deixar a pessoa surda','limpar o nariz'],c:1},
+ {q:'Para enxergar, precisamos de:',o:['som','cheiro','luz','calor'],c:2},
+ {q:'A parte colorida do olho é a:',o:['pupila','íris','retina','córnea'],c:1},
+ {q:'Num ambiente muito escuro, a pupila:',o:['aumenta, para entrar mais luz','diminui, para entrar menos luz','fica sempre igual','desaparece'],c:0},
+ {q:'Qual destes é um bom cuidado com a visão?',o:['coçar os olhos com as mãos sujas','ficar muitas horas nas telas','lembrar de piscar e lavar o rosto','olhar direto para o sol'],c:2},
+ {q:'O braile e a Libras ajudam, respectivamente, pessoas com deficiência:',o:['visual e auditiva','auditiva e visual','no tato e no olfato','no paladar e visual'],c:0}
+];
+
+var respostas={}; var idx=0;
+function carregar(){ try{ respostas=JSON.parse(localStorage.getItem(CHAVE))||{}; }catch(e){ respostas={}; } }
+function salvar(){ localStorage.setItem(CHAVE,JSON.stringify(respostas)); var d=new Date(); document.getElementById('status').textContent='💾 Salvo • '+d.toLocaleDateString('pt-BR')+' '+d.toLocaleTimeString('pt-BR').slice(0,5); }
+
+function render(){
+  var Q=questoes[idx];
+  document.getElementById('atual').textContent=idx+1;
+  document.getElementById('qnum').textContent='Questão '+(idx+1);
+  document.getElementById('qtexto').textContent=Q.q;
+  var cont=document.getElementById('opcoes'); cont.innerHTML='';
+  Q.o.forEach(function(op,oi){
+    var b=document.createElement('button'); b.className='opt'; b.textContent=String.fromCharCode(97+oi)+') '+op;
+    if(respostas[idx]===oi) b.classList.add('sel');
+    b.onclick=function(){ respostas[idx]=oi; salvar(); render(); };
+    cont.appendChild(b);
+  });
+  document.getElementById('ant').disabled=(idx===0);
+  var ultima=(idx===questoes.length-1);
+  document.getElementById('prox').style.display=ultima?'none':'inline-block';
+  document.getElementById('fim').style.display=ultima?'inline-block':'none';
+  var feitas=Object.keys(respostas).length;
+  document.getElementById('feitas').textContent=feitas;
+  document.getElementById('barra').style.width=Math.round(feitas/25*100)+'%';
+}
+function ir(d){ idx+=d; if(idx<0)idx=0; if(idx>=questoes.length)idx=questoes.length-1; render(); }
+function finalizar(){
+  var feitas=Object.keys(respostas).length;
+  if(feitas<25){ if(!confirm('Você respondeu '+feitas+' de 25 questões. Quer terminar mesmo assim?')) return; }
+  var acertos=0; for(var i=0;i<25;i++){ if(respostas[i]===questoes[i].c) acertos++; }
+  document.getElementById('jogo').style.display='none';
+  var r=document.getElementById('resultado'); r.style.display='block';
+  var pct=Math.round(acertos/25*100);
+  document.getElementById('nota').textContent='Nota: '+acertos+' / 25 ('+pct+'%)';
+  var cheias=Math.round(acertos/25*5), e=''; for(var k=0;k<5;k++) e+= k<cheias?'⭐':'☆';
+  document.getElementById('estrelas').textContent=e;
+  var tro,msg;
+  if(pct>=90){ tro='🏆'; msg='PARABÉNS, detetive MESTRE! Você está super preparado para a prova! 🎉'; }
+  else if(pct>=70){ tro='🥇'; msg='Muito bem! Você já sabe bastante. Confira no gabarito o que errou e você fica craque!'; }
+  else if(pct>=50){ tro='🥈'; msg='Bom trabalho! Estude o gabarito e o resumo, depois refaça o simulado.'; }
+  else { tro='🕵️'; msg='Continue investigando! Releia a Leitura Guiada e o Resumo, e tente de novo. Você consegue!'; }
+  document.getElementById('trofeu').textContent=tro;
+  document.getElementById('msg').textContent=msg;
+  var mapa=document.getElementById('mapaq'); mapa.innerHTML='';
+  for(var j=0;j<25;j++){
+    var d=document.createElement('div');
+    var ok=(respostas[j]===questoes[j].c);
+    d.className='mq '+(ok?'ok':'no'); d.textContent=(j+1);
+    d.title = ok?'Acertou':'Reveja no gabarito';
+    mapa.appendChild(d);
+  }
+  window.scrollTo(0,0);
+}
+function refazer(){ respostas={}; idx=0; localStorage.removeItem(CHAVE); document.getElementById('resultado').style.display='none'; document.getElementById('jogo').style.display='block'; document.getElementById('status').textContent='Simulado zerado. Boa sorte, detetive! 🔍'; render(); }
+function zerar(){ if(confirm('Quer apagar todas as respostas do simulado?')){ refazer(); } }
+carregar(); render();
+</script>
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📖 Leitura Guiada - Detetives dos Sentidos</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Comic Sans MS','Trebuchet MS',sans-serif; }
+body { background:linear-gradient(135deg,#3a0ca3,#4361ee 55%,#4cc9f0); min-height:100vh; padding:16px; color:#222; }
+.container { max-width:900px; margin:0 auto; }
+.hero { background:#fff8e7; border-radius:22px; padding:26px 22px; text-align:center; box-shadow:0 12px 34px rgba(0,0,0,.26); margin-bottom:16px; border:6px dashed #ffb703; }
+.hero .lupa { font-size:3.4em; animation:pula 3s infinite; display:inline-block; }
+@keyframes pula { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+.hero h1 { color:#3a0ca3; font-size:1.9em; margin:4px 0 8px; }
+.hero .sub { color:#555; font-size:1.02em; line-height:1.5; }
+.painel { background:rgba(255,255,255,.95); border-radius:16px; padding:14px 16px; margin-bottom:16px; box-shadow:0 6px 18px rgba(0,0,0,.15); }
+.barra-fora { background:#e8e8f5; border-radius:20px; height:22px; overflow:hidden; margin:8px 0; }
+.barra-dentro { background:linear-gradient(90deg,#06d6a0,#4361ee); height:100%; width:0%; transition:width .5s; border-radius:20px; }
+.placar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-weight:bold; color:#3a0ca3; }
+.estrelas { font-size:1.15em; letter-spacing:2px; }
+.salvar { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+.salvar button { border:none; border-radius:16px; padding:7px 12px; font-weight:bold; cursor:pointer; font-size:.85em; color:#fff; }
+.b-exp{background:#06d6a0} .b-imp{background:#4361ee} .b-zerar{background:#ef476f}
+.status { font-size:.82em; color:#666; margin-top:6px; }
+.bloco { background:#fff; border-radius:20px; padding:20px 22px; margin-bottom:18px; box-shadow:0 8px 22px rgba(0,0,0,.16); border-left:9px solid #ccc; }
+.bloco h2 { font-size:1.35em; margin-bottom:6px; display:flex; align-items:center; gap:8px; }
+.bloco .conteudo { color:#333; line-height:1.65; font-size:1.05em; }
+.bloco .conteudo b { color:#3a0ca3; }
+.cx { background:#fff3cd; border-left:5px solid #ffb703; border-radius:10px; padding:12px 14px; margin:14px 0; color:#5a4500; line-height:1.5; }
+.cx b { color:#7a5c00; }
+.exemplo { background:#eef6ff; border-radius:10px; padding:10px 14px; margin:10px 0; color:#274; font-size:.98em; }
+.exemplo::before { content:"💡 "; }
+.quiz { background:#f7f7ff; border-radius:14px; padding:14px 16px; margin-top:14px; border:2px dashed #4361ee; }
+.quiz .qh { font-weight:bold; color:#3a0ca3; margin-bottom:10px; }
+.perg { margin-bottom:14px; }
+.perg .txt { font-weight:bold; margin-bottom:7px; color:#333; }
+.opt { display:block; width:100%; text-align:left; background:#fff; border:2px solid #dde; border-radius:10px; padding:9px 12px; margin-bottom:6px; cursor:pointer; font-size:.97em; transition:.15s; }
+.opt:hover { background:#eef; }
+.opt.certa { background:#c8f7dc; border-color:#06d6a0; font-weight:bold; }
+.opt.errada { background:#ffd6da; border-color:#ef476f; }
+.fb { font-size:.9em; font-weight:bold; margin-top:5px; min-height:16px; }
+.final { background:linear-gradient(135deg,#ffb703,#fb8500); color:#fff; border-radius:20px; padding:24px; text-align:center; box-shadow:0 10px 26px rgba(0,0,0,.2); margin-bottom:18px; }
+.final h2 { font-size:1.5em; margin-bottom:8px; }
+.nav { text-align:center; margin-bottom:22px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+.nav a { color:#fff; background:rgba(0,0,0,.25); padding:10px 18px; border-radius:20px; text-decoration:none; font-weight:bold; }
+.rodape { text-align:center; color:#fff; padding:14px; text-shadow:1px 1px 2px rgba(0,0,0,.3); }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="hero">
+    <div class="lupa">🔍</div>
+    <h1>Leitura Guiada</h1>
+    <div class="sub">Detetives dos Sentidos • Ciências 3º ano<br>Leia cada pista com calma e resolva o mini-caso no fim de cada bloco. 🕵️</div>
+  </div>
+
+  <div class="painel">
+    <div class="placar">
+      <span>🌟 Estrelas: <span id="pts">0</span> / <span id="total">0</span></span>
+      <span class="estrelas" id="estrelas"></span>
+    </div>
+    <div class="barra-fora"><div class="barra-dentro" id="barra"></div></div>
+    <div class="salvar">
+      <button class="b-exp" onclick="exportar()">📥 Exportar</button>
+      <button class="b-imp" onclick="document.getElementById('arq').click()">📤 Importar</button>
+      <button class="b-zerar" onclick="zerar()">🗑️ Zerar tudo</button>
+      <input type="file" id="arq" accept=".json" style="display:none" onchange="importar(event)">
+    </div>
+    <div class="status" id="status">Seu progresso é salvo sozinho neste computador. 💾</div>
+  </div>
+
+  <div id="blocos"></div>
+
+  <div class="final" id="telaFinal" style="display:none">
+    <h2>🏆 Investigação Completa!</h2>
+    <p id="msgFinal" style="font-size:1.1em; line-height:1.5;"></p>
+  </div>
+
+  <div class="nav">
+    <a href="mapa_mental_sentidos.html">🧠 Mapa Mental</a>
+    <a href="resumo_sentidos.html">📚 Resumo Final</a>
+    <a href="index.html">🏠 Início</a>
+  </div>
+  <div class="rodape">💪 Cada estrela é uma pista resolvida. Você consegue todas! 🌟</div>
+</div>
+
+<script>
+var CHAVE='det_sentidos_leitura_v1';
+var cores={visao:'#118ab2',audicao:'#7209b7',gustacao:'#ef476f',olfato:'#06d6a0',tato:'#fb8500',geral:'#ffb703'};
+
+var blocos=[
+{cor:'geral',emoji:'🕵️',titulo:'Bloco 1 — A missão dos sentidos',
+ html:'Todos os dias você ouve, cheira, vê, toca e saboreia o mundo. Isso é possível porque nosso corpo tem estruturas especiais que recebem informações do ambiente. Essas estruturas são os <b>órgãos dos sentidos</b>. Nós temos <b>5 sentidos</b>: <b>visão</b> (olhos), <b>audição</b> (orelhas), <b>gustação/paladar</b> (língua), <b>olfato</b> (nariz) e <b>tato</b> (pele).',
+ cx:'🔑 <b>Guarde na lupa:</b> 5 sentidos = visão, audição, gustação, olfato e tato. Cada sentido tem um órgão.',
+ exemplo:'Quando você atravessa a rua, usa a <b>visão</b> para ver os carros e a <b>audição</b> para ouvir a buzina. Dois detetives trabalhando juntos!',
+ quiz:[
+  {t:'Quantos sentidos nós temos?',o:['3 sentidos','5 sentidos','10 sentidos'],c:1,e:'São 5: visão, audição, gustação, olfato e tato.'},
+  {t:'As estruturas do corpo que recebem informações do ambiente são chamadas de...',o:['órgãos dos sentidos','ossos','músculos'],c:0,e:'São os órgãos dos sentidos (olhos, orelhas, língua, nariz e pele).'},
+  {t:'Qual sentido combina com o órgão CERTO?',o:['Visão → nariz','Tato → pele','Audição → língua'],c:1,e:'Tato é o sentido da pele. Visão é dos olhos e audição é das orelhas.'}
+ ]},
+{cor:'gustacao',emoji:'👅',titulo:'Bloco 2 — Gustação: o detetive do gosto',
+ html:'A <b>gustação</b> (também chamada de <b>paladar</b>) é o sentido que nos deixa sentir o <b>gosto</b> dos alimentos. A ferramenta é a <b>língua</b>. Na superfície da língua há estruturas pequeninas, as <b>papilas gustatórias</b>, que identificam os gostos. Existem <b>5 gostos</b>: <b>doce, azedo, salgado, amargo</b> e <b>umami</b>. A palavra umami vem do japonês e quer dizer "saboroso" — aparece no queijo parmesão, no shoyu (molho de soja) e nos cogumelos.',
+ cx:'🔑 <b>Guarde na lupa:</b> língua → papilas gustatórias → 5 gostos: doce, azedo, salgado, amargo, umami.',
+ exemplo:'O limão é <b>azedo</b>, a banana madura é <b>doce</b>, o café sem açúcar é <b>amargo</b> e o feijão é <b>salgado</b>.',
+ quiz:[
+  {t:'As estruturas da língua que sentem o gosto se chamam...',o:['papilas gustatórias','pupilas','cerume'],c:0,e:'São as papilas gustatórias, na superfície da língua.'},
+  {t:'Qual é o gosto do café SEM açúcar?',o:['Doce','Amargo','Umami'],c:1,e:'Café sem açúcar é amargo. Doce seria a banana madura.'},
+  {t:'O gosto umami aparece em qual alimento?',o:['Queijo parmesão','Limão','Açúcar'],c:0,e:'Umami está no queijo parmesão, no shoyu e nos cogumelos.'}
+ ]},
+{cor:'olfato',emoji:'👃',titulo:'Bloco 3 — Olfato: o detetive dos cheiros',
+ html:'O <b>olfato</b> é o sentido que sente os <b>cheiros</b> (também chamados de odores ou aromas). A ferramenta é o <b>nariz</b>. O ar que entra no nariz leva pequenas substâncias que sentimos como cheiro. O olfato também nos protege: pelo cheiro percebemos quando a comida está <b>estragada</b>, quando algo está <b>queimando</b> ou quando o <b>gás</b> da cozinha está vazando.',
+ cx:'🔑 <b>Guarde na lupa:</b> nariz → cheiros/odores/aromas. O olfato ajuda na nossa segurança (gás, fumaça, comida estragada).',
+ exemplo:'Se você sente cheiro de queimado na cozinha, o olfato está te avisando de um perigo. Bom trabalho, detetive!',
+ quiz:[
+  {t:'Qual é o órgão do olfato?',o:['A língua','O nariz','A orelha'],c:1,e:'O olfato acontece no nariz.'},
+  {t:'Por que o olfato é importante para a nossa segurança?',o:['Avisa sobre gás vazando, fumaça e comida estragada','Ajuda a ouvir melhor','Deixa a comida mais doce'],c:0,e:'Pelo cheiro percebemos perigos como gás, fumaça e comida estragada.'},
+  {t:'Cheiros também podem ser chamados de...',o:['sabores','odores ou aromas','texturas'],c:1,e:'Cheiros = odores ou aromas.'}
+ ]},
+{cor:'geral',emoji:'🍔',titulo:'Bloco 4 — O caso do SABOR (gosto + cheiro)',
+ html:'Atenção, detetive: o <b>sabor</b> não é a mesma coisa que o gosto! O <b>sabor</b> é a combinação do <b>gosto</b> do alimento (gustação) com o <b>cheiro</b> que ele solta enquanto mastigamos (olfato). Ou seja, o sabor é uma sensação feita por <b>dois sentidos juntos</b>: gustação e olfato.',
+ cx:'🔑 <b>Guarde na lupa:</b> SABOR = gosto (língua) + cheiro (nariz), trabalhando juntos.',
+ exemplo:'Quando estamos <b>resfriados</b>, com o nariz entupido, a comida parece "sem sabor". Isso acontece porque falta o cheiro para ajudar!',
+ quiz:[
+  {t:'O sabor é formado por quais dois sentidos?',o:['Visão e tato','Gustação e olfato','Audição e visão'],c:1,e:'Sabor = gustação (gosto) + olfato (cheiro).'},
+  {t:'Por que a comida parece sem sabor quando estamos resfriados?',o:['Porque o nariz entupido atrapalha o olfato','Porque a língua adoece','Porque a comida muda de gosto'],c:0,e:'Sem o cheiro, o sabor fica incompleto.'},
+  {t:'A Alice está com o nariz entupido e achou a comida sem gosto. O que faltou?',o:['O sentido da visão','O olfato ajudando o paladar','A audição'],c:1,e:'Faltou o olfato, que junto com o paladar forma o sabor.'}
+ ]},
+{cor:'tato',emoji:'✋',titulo:'Bloco 5 — Tato: o detetive do toque',
+ html:'O <b>tato</b> é o sentido que nos deixa sentir diferentes <b>texturas</b> e perceber muitas sensações, como <b>toque, dor, frio e calor</b>. A ferramenta é a <b>pele</b>, que reveste todo o nosso corpo. As partes com <b>mais sensibilidade</b> são as <b>mãos</b>, o <b>rosto</b> e a <b>sola dos pés</b>.',
+ cx:'🔑 <b>Guarde na lupa:</b> pele → toque, dor, frio, calor. Mais sensíveis: mãos, rosto e sola dos pés.',
+ exemplo:'Quando o Camilo entra no banho e sente que a água está fria, é o <b>tato</b> (pela pele) que avisa.',
+ quiz:[
+  {t:'Qual é o órgão do tato?',o:['A pele','A língua','O olho'],c:0,e:'O tato acontece pela pele, que cobre todo o corpo.'},
+  {t:'Quais partes do corpo têm MAIS sensibilidade?',o:['Cabelos e unhas','Mãos, rosto e sola dos pés','Cotovelos e joelhos'],c:1,e:'Mãos, rosto e sola dos pés são as mais sensíveis.'},
+  {t:'Sentir que a água do banho está fria é trabalho de qual sentido?',o:['Olfato','Tato','Gustação'],c:1,e:'É o tato, que sente frio, calor, dor e toque.'}
+ ]},
+{cor:'audicao',emoji:'👂',titulo:'Bloco 6 — Audição: o detetive dos sons',
+ html:'A <b>audição</b> é o sentido pelo qual <b>escutamos</b> os sons. A ferramenta são as <b>orelhas</b>. O som é uma <b>onda que viaja pelo ar</b>. O <b>caminho do som</b> é assim: o som entra pelo <b>pavilhão auricular</b> (a parte de fora da orelha), passa pelo <b>meato acústico</b> (o canal do ouvido) até chegar a uma <b>membrana (o tímpano)</b>, que <b>vibra</b>. Essa vibração passa para outras partes da orelha até chegar ao <b>cérebro</b>, que reconhece o som. Com a audição conseguimos saber de onde o som vem e se ele é fraco ou forte, agudo ou grave.',
+ cx:'🔑 <b>Guarde na lupa:</b> caminho do som → pavilhão auricular → meato acústico → membrana/tímpano (vibra) → cérebro.',
+ exemplo:'Na brincadeira "gato mia", você acha os amigos de olhos vendados só pela audição, ouvindo de onde vem o "miau".',
+ quiz:[
+  {t:'O som é uma onda que viaja principalmente pelo...',o:['ar','chão','fogo'],c:0,e:'O som é uma onda transmitida pelo ar.'},
+  {t:'Qual é a ordem certa do caminho do som?',o:['Cérebro → orelha → ar','Pavilhão auricular → meato acústico → membrana → cérebro','Nariz → boca → orelha'],c:1,e:'Entra pela parte de fora, passa pelo canal, vibra a membrana e chega ao cérebro.'},
+  {t:'A parte da orelha que VIBRA quando o som chega é a...',o:['pupila','membrana (tímpano)','papila'],c:1,e:'É a membrana, também chamada de tímpano.'}
+ ]},
+{cor:'audicao',emoji:'🎧',titulo:'Bloco 7 — Cuidados com a audição',
+ html:'Sons em <b>volume muito alto</b> podem <b>prejudicar a audição</b>. Por isso, ao usar <b>fones de ouvido</b>, deixe o volume <b>médio ou baixo</b> e use por no máximo <b>1 hora por dia</b>. Dê preferência aos fones que <b>cobrem a orelha por fora</b> (e não os que entram no canal). As orelhas também produzem uma cera chamada <b>cerume</b>, que <b>protege</b> contra sujeira e microrganismos. No banho, limpe só a parte de fora (o pavilhão) com a toalha. <b>Nunca</b> enfie cotonete no ouvido — a cera só deve ser retirada por um profissional de saúde.',
+ cx:'🔑 <b>Guarde na lupa:</b> volume baixo, fones no máximo 1h/dia, o cerume protege e não se usa cotonete dentro do ouvido.',
+ exemplo:'Ouvir música muito alta no fone o dia todo pode machucar a audição. Volume no meio já dá para curtir!',
+ quiz:[
+  {t:'Como devemos usar os fones de ouvido?',o:['Volume máximo o dia todo','Volume médio ou baixo, até 1 hora por dia','Só no volume mais alto'],c:1,e:'Volume médio/baixo e no máximo 1 hora por dia.'},
+  {t:'Para que serve o cerume (a cera da orelha)?',o:['Proteger a orelha da sujeira e de microrganismos','Deixar a gente surda','Aumentar o som'],c:0,e:'O cerume protege a orelha.'},
+  {t:'Qual é o jeito CERTO de limpar a orelha?',o:['Enfiar cotonete bem fundo','Limpar só a parte de fora com a toalha','Colocar água quente dentro'],c:1,e:'Limpa-se só o pavilhão (parte de fora). Cera em excesso, só profissional retira.'}
+ ]},
+{cor:'visao',emoji:'👀',titulo:'Bloco 8 — Visão: o detetive que enxerga',
+ html:'A <b>visão</b> é o sentido pelo qual <b>enxergamos</b> o que está ao nosso redor. A ferramenta são os <b>olhos</b>, e para enxergar precisamos de <b>luz</b>. Partes do olho: <b>córnea</b> (camada transparente da frente), <b>íris</b> (a parte colorida), <b>pupila</b> (a bolinha preta no meio, por onde a luz entra), <b>cristalino</b> (uma lente que ajuda a focar), <b>retina</b> (no fundo do olho, onde a imagem se forma), <b>coróide</b>, <b>corpo ciliar</b> e o <b>nervo óptico</b> (que leva a imagem ao cérebro). A <b>íris regula a pupila</b>: quando há <b>pouca luz</b> a pupila <b>aumenta</b> (entra mais luz); quando há <b>muita luz</b> a pupila <b>diminui</b> (entra menos luz, para proteger o olho).',
+ cx:'🔑 <b>Guarde na lupa:</b> íris = parte colorida; pupila = bolinha preta. No escuro a pupila AUMENTA; na claridade ela DIMINUI.',
+ exemplo:'Num quarto escuro a pupila fica <b>grande</b> para aproveitar toda a luzinha. No sol forte, ela fica <b>pequena</b> para não machucar o olho.',
+ quiz:[
+  {t:'Qual é a parte colorida do olho?',o:['A pupila','A íris','A retina'],c:1,e:'A íris é a parte colorida; ela regula a pupila.'},
+  {t:'Num quarto bem escuro, como fica a pupila?',o:['Maior, para entrar mais luz','Menor, para entrar menos luz','Do mesmo tamanho sempre'],c:0,e:'No escuro a pupila aumenta para entrar mais luz.'},
+  {t:'Do que precisamos para enxergar?',o:['De luz','De som','De cheiro'],c:0,e:'Sem luz não conseguimos enxergar.'}
+ ]},
+{cor:'visao',emoji:'👁️',titulo:'Bloco 9 — Cuidados com a visão e deficiências dos sentidos',
+ html:'Os olhos são muito importantes e precisam de cuidados: <b>lave o rosto</b> com água, lembre-se de <b>piscar</b> (a lágrima lubrifica e limpa os olhos), <b>não coce</b> os olhos com as mãos sujas e <b>evite excesso de telas</b> (celular e TV), que ressecam os olhos. Os <b>cílios e as sobrancelhas</b> também protegem, impedindo a entrada de suor e poeira. Às vezes um sentido não funciona bem: é a <b>deficiência sensorial</b>. Na <b>deficiência visual</b>, a pessoa pode usar <b>bengala</b>, lentes ou aprender o <b>braile</b> (escrita com pontos em relevo, lida com a ponta dos dedos). Na <b>deficiência auditiva</b>, a pessoa pode usar <b>próteses auditivas</b> ou a <b>Libras</b> (Língua Brasileira de Sinais, feita com gestos das mãos e expressões do rosto).',
+ cx:'🔑 <b>Guarde na lupa:</b> cuidados com a visão = piscar, lavar o rosto, não coçar, menos telas. Braile (visão) e Libras (audição) ajudam quem tem deficiência.',
+ exemplo:'Piscar bastante ajuda porque a lágrima é como uma "água de limpeza" natural dos olhos.',
+ quiz:[
+  {t:'Qual é um bom cuidado com a visão?',o:['Ficar horas na tela sem piscar','Lembrar de piscar e evitar excesso de telas','Coçar os olhos com a mão suja'],c:1,e:'Piscar, lavar o rosto, não coçar e evitar excesso de telas.'},
+  {t:'O braile é usado por pessoas com deficiência...',o:['visual','auditiva','no tato'],c:0,e:'O braile é a escrita com pontos em relevo, lida pelos dedos por pessoas com deficiência visual.'},
+  {t:'A Libras (Língua Brasileira de Sinais) usa...',o:['sons altos','gestos das mãos e expressões do rosto','cheiros'],c:1,e:'A Libras usa gestos e expressões, ajudando pessoas com deficiência auditiva.'}
+ ]},
+{cor:'geral',emoji:'🎓',titulo:'Bloco 10 — Revisão geral do detetive',
+ html:'Parabéns, detetive! Este é o bloco final, misturando todas as pistas. Leia com atenção e resolva o caso!',
+ cx:'🔑 <b>Dica de ouro:</b> lembre sempre do par sentido + órgão, dos 5 gostos e da diferença entre íris e pupila.',
+ exemplo:'Se você acertar este bloco, está pronto para o simulado! 🌟',
+ quiz:[
+  {t:'Ligue certo: qual par está CORRETO?',o:['Olfato → nariz','Visão → língua','Tato → orelha'],c:0,e:'Olfato é o sentido do nariz.'},
+  {t:'Quais são os 5 gostos?',o:['doce, azedo, salgado, amargo e umami','doce, colorido, frio, quente e salgado','doce, cheiroso, alto, azedo e macio'],c:0,e:'Os 5 gostos: doce, azedo, salgado, amargo e umami.'},
+  {t:'Qual afirmação está CERTA?',o:['A pupila diminui quando está escuro','O sabor é só o gosto, sem o cheiro','A íris é a parte colorida do olho'],c:2,e:'A íris é colorida. No escuro a pupila aumenta, e o sabor precisa do cheiro.'}
+ ]}
+];
+
+var respondidas={};
+function carregar(){ try{ respondidas=JSON.parse(localStorage.getItem(CHAVE))||{}; }catch(e){ respondidas={}; } }
+function salvar(){ localStorage.setItem(CHAVE,JSON.stringify(respondidas)); marcarStatus(); }
+function marcarStatus(){ var d=new Date(); document.getElementById('status').textContent='💾 Salvo automaticamente • '+d.toLocaleDateString('pt-BR')+' '+d.toLocaleTimeString('pt-BR').slice(0,5); }
+
+var totalPerg=0;
+blocos.forEach(function(b){ totalPerg+=b.quiz.length; });
+
+function render(){
+  var cont=document.getElementById('blocos'); cont.innerHTML='';
+  blocos.forEach(function(b,bi){
+    var div=document.createElement('div'); div.className='bloco'; div.style.borderLeftColor=cores[b.cor];
+    var h='<h2 style="color:'+cores[b.cor]+'">'+b.emoji+' '+b.titulo+'</h2>';
+    h+='<div class="conteudo">'+b.html+'</div>';
+    h+='<div class="cx">'+b.cx+'</div>';
+    h+='<div class="exemplo">'+b.exemplo+'</div>';
+    h+='<div class="quiz"><div class="qh">🎯 Mini-caso para resolver:</div>';
+    b.quiz.forEach(function(q,qi){
+      var id=bi+'_'+qi;
+      h+='<div class="perg"><div class="txt">'+(qi+1)+') '+q.t+'</div>';
+      q.o.forEach(function(op,oi){
+        h+='<button class="opt" data-id="'+id+'" data-c="'+q.c+'" data-o="'+oi+'" onclick="responder(this,'+q.c+',\''+id+'\','+oi+')">'+String.fromCharCode(97+oi)+') '+op+'</button>';
+      });
+      h+='<div class="fb" id="fb_'+id+'"></div><div class="expl" id="ex_'+id+'" style="display:none;font-size:.9em;color:#555;margin-top:4px">💬 '+q.e+'</div></div>';
+    });
+    h+='</div>';
+    div.innerHTML=h; cont.appendChild(div);
+  });
+  // restaurar respostas
+  Object.keys(respondidas).forEach(function(id){
+    var r=respondidas[id];
+    var botoes=document.querySelectorAll('[data-id="'+id+'"]');
+    botoes.forEach(function(bt){
+      var oi=parseInt(bt.getAttribute('data-o')), c=parseInt(bt.getAttribute('data-c'));
+      bt.disabled=true;
+      if(oi===c) bt.classList.add('certa');
+      if(oi===r.escolha && r.escolha!==c) bt.classList.add('errada');
+    });
+    var fb=document.getElementById('fb_'+id);
+    if(r.acertou){ fb.textContent='✅ Caso resolvido! +1 estrela'; fb.style.color='#0a6b4b'; }
+    else { fb.textContent='❌ Quase! Veja a resposta certa em verde.'; fb.style.color='#c9184a'; }
+    document.getElementById('ex_'+id).style.display='block';
+  });
+  atualizar();
+}
+
+function responder(btn,correta,id,escolha){
+  if(respondidas[id]) return;
+  var botoes=document.querySelectorAll('[data-id="'+id+'"]');
+  botoes.forEach(function(bt){ bt.disabled=true; if(parseInt(bt.getAttribute('data-o'))===correta) bt.classList.add('certa'); });
+  var acertou=(escolha===correta);
+  var fb=document.getElementById('fb_'+id);
+  if(acertou){ fb.textContent='✅ Caso resolvido! +1 estrela'; fb.style.color='#0a6b4b'; }
+  else { btn.classList.add('errada'); fb.textContent='❌ Quase! Veja a resposta certa em verde. Vamos aprender juntos!'; fb.style.color='#c9184a'; }
+  document.getElementById('ex_'+id).style.display='block';
+  respondidas[id]={escolha:escolha,acertou:acertou};
+  salvar(); atualizar();
+}
+
+function atualizar(){
+  var acertos=0, feitas=0;
+  Object.keys(respondidas).forEach(function(k){ feitas++; if(respondidas[k].acertou) acertos++; });
+  document.getElementById('pts').textContent=acertos;
+  document.getElementById('total').textContent=totalPerg;
+  var pct=Math.round(feitas/totalPerg*100);
+  document.getElementById('barra').style.width=pct+'%';
+  var e=''; var cheias=Math.round(acertos/totalPerg*5);
+  for(var i=0;i<5;i++) e+= i<cheias?'⭐':'☆';
+  document.getElementById('estrelas').textContent=e;
+  if(feitas===totalPerg){
+    var tf=document.getElementById('telaFinal'); tf.style.display='block';
+    var m='';
+    if(acertos===totalPerg) m='🎉 PERFEITO! Você resolveu todos os '+totalPerg+' casos! É um super detetive dos sentidos!';
+    else if(acertos>=totalPerg*0.7) m='😃 Muito bem! Você acertou '+acertos+' de '+totalPerg+'. Revise os casos em vermelho e vá para o simulado!';
+    else m='💪 Bom começo! Você acertou '+acertos+' de '+totalPerg+'. Releia os blocos e tente de novo — cada detetive melhora com a prática!';
+    document.getElementById('msgFinal').textContent=m;
+  }
+}
+
+function exportar(){
+  var dados=JSON.stringify(respondidas);
+  var blob=new Blob([dados],{type:'application/json'});
+  var a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+  a.download='detetives_leitura_guiada.json'; a.click();
+}
+function importar(ev){
+  var f=ev.target.files[0]; if(!f) return;
+  var r=new FileReader();
+  r.onload=function(e){ try{ respondidas=JSON.parse(e.target.result); salvar(); render(); alert('✅ Progresso importado!'); }catch(x){ alert('❌ Arquivo inválido.'); } };
+  r.readAsText(f);
+}
+function zerar(){
+  if(confirm('Tem certeza que quer zerar todas as respostas?')){ respondidas={}; localStorage.removeItem(CHAVE); render(); document.getElementById('telaFinal').style.display='none'; document.getElementById('status').textContent='Progresso zerado. Comece de novo, detetive! 🔍'; }
+}
+
+carregar(); render();
+</script>
+</body>
+</html>
